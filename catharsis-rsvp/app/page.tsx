@@ -183,7 +183,7 @@ export default function Home() {
                 fontSize: '12px',
                 letterSpacing: '0.16em',
                 marginTop: '32px',
-                padding: '22px 30px 20px',
+                padding: '22px 42px 20px',
                 textTransform: 'uppercase',
                 opacity: status === 'loading' ? 0.6 : 1,
                 display: 'inline-flex',
@@ -194,6 +194,7 @@ export default function Home() {
               <span style={{ position: 'relative', top: '1px' }}>
                 {status === 'loading' ? 'sending' : 'join the list'}
               </span>
+              <span className="door-knob" aria-hidden="true" />
             </button>
           </form>
         )}

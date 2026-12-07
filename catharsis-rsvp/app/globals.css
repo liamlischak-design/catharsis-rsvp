@@ -105,6 +105,27 @@ hr { border: none; border-top: 1px solid #c8bdb2; }
   animation: pulse-ring 2.4s ease-out infinite;
   pointer-events: none;
 }
+/* Door details on the "join the list" button: an inset arched panel
+   (::before) and a small knob on the right side */
+.pulse-btn::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50% 50% 35px 35px;
+  border: 1px solid rgba(42, 42, 42, 0.28);
+  pointer-events: none;
+}
+.door-knob {
+  position: absolute;
+  right: 17px;
+  top: 56%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8a7d74;
+  box-shadow: inset -1px -1px 1px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
 @keyframes pulse-ring {
   0% {
     transform: scale(1);
