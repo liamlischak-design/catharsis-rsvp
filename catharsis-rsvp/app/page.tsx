@@ -1,6 +1,21 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+
+// Color field palette: each color is 5 shades, center ring -> outer ring.
+const TURRELL_COLORS: string[][] = [
+  ['#d0e2d8', '#b2cfc0', '#8eb8a3', '#699d82', '#4f8066'], // teal
+  ['#c8dce8', '#a3c4db', '#7aa8cc', '#5088b3', '#386894'], // blue
+  ['#dcc8e8', '#c4a3db', '#a87acc', '#8850b3', '#683894'], // purple
+  ['#f0c8d8', '#e8a3c0', '#dd7aa3', '#cc5082', '#b8386a'], // pink
+  ['#e8c0c0', '#dd9494', '#cc6060', '#b83838', '#992020'], // red
+  ['#f0c8a0', '#e8b183', '#dd9760', '#cc7d42', '#b8672e'], // orange
+  ['#f5e8b8', '#f0dc8f', '#e8cc5e', '#dcb832', '#c9a01f'], // yellow
+  ['#d8e8c8', '#c2dba5', '#a3c97a', '#82b350', '#669938'], // green
+]
+const TURRELL_START = 1 // blue
+const TURRELL_STEP_MS = 3500 // time per color (same pacing as the old 28s / 8-color loop)
+const TURRELL_RING_LAG_MS = 1000 // each ring follows the one inside it by 1s
 
 function LogoLockup({ width = 480 }: { width?: number }) {
   return (
@@ -18,6 +33,33 @@ export default function Home() {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle')
   const [message, setMessage] = useState('')
+  const fieldRef = useRef<HTMLElement>(null)
+
+  // Random-order color field: starts on blue, then every 3.5s picks a random
+  // next color (never repeating the current one) and ripples it outward.
+  useEffect(() => {
+    const field = fieldRef.current
+    if (!field) return
+    const el: HTMLElement = field
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let current = TURRELL_START
+    const timers = new Set<ReturnType<typeof setTimeout>>()
+    function later(fn: () => void, ms: number) {
+      const t = setTimeout(() => { timers.delete(t); fn() }, ms)
+      timers.add(t)
+    }
+    function step() {
+      let next = Math.floor(Math.random() * (TURRELL_COLORS.length - 1))
+      if (next >= current) next += 1
+      current = next
+      TURRELL_COLORS[next].forEach((shade, ring) => {
+        later(() => el.style.setProperty(`--stop${ring + 1}`, shade), ring * TURRELL_RING_LAG_MS)
+      })
+      later(step, TURRELL_STEP_MS)
+    }
+    step()
+    return () => timers.forEach(clearTimeout)
+  }, [])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -43,6 +85,7 @@ export default function Home() {
 
   return (
     <main
+      ref={fieldRef}
       className="turrell-field gate-layout"
       style={{
         minHeight: '100vh',

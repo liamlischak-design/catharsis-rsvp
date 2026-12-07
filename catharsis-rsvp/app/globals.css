@@ -60,17 +60,17 @@ a {
   text-decoration: none;
 }
 hr { border: none; border-top: 1px solid #c8bdb2; }
-/* Animated color field for the gate page (pulse version).
-   Each ring of the glow cycles through the same 8 colors over 28s. Instead of
-   drifting at a constant pace, each color change uses a steep ease-in-out
-   curve: the field rests on a color, then surges quickly into the next one
-   and settles again — a pulse every 3.5s. The center leads each ring by
-   0.35s, so every surge radiates outward from the middle like a heartbeat. */
-@property --stop1 { syntax: '<color>'; inherits: false; initial-value: #d0e2d8; }
-@property --stop2 { syntax: '<color>'; inherits: false; initial-value: #b2cfc0; }
-@property --stop3 { syntax: '<color>'; inherits: false; initial-value: #8eb8a3; }
-@property --stop4 { syntax: '<color>'; inherits: false; initial-value: #699d82; }
-@property --stop5 { syntax: '<color>'; inherits: false; initial-value: #4f8066; }
+/* Animated color field for the gate page (random-order ripple).
+   The field starts on blue. Every 3.5s app/page.tsx picks a random next color
+   (never the same one twice in a row) and hands it to each ring of the glow,
+   center first, then outward one ring per second, so color ripples out from
+   the middle. Each ring eases into its new color over 3.5s — the same pacing
+   as the old fixed 28s, 8-color loop. */
+@property --stop1 { syntax: '<color>'; inherits: false; initial-value: #c8dce8; }
+@property --stop2 { syntax: '<color>'; inherits: false; initial-value: #a3c4db; }
+@property --stop3 { syntax: '<color>'; inherits: false; initial-value: #7aa8cc; }
+@property --stop4 { syntax: '<color>'; inherits: false; initial-value: #5088b3; }
+@property --stop5 { syntax: '<color>'; inherits: false; initial-value: #386894; }
 .turrell-field {
   background: radial-gradient(
     ellipse at 50% 40%,
@@ -80,66 +80,16 @@ hr { border: none; border-top: 1px solid #c8bdb2; }
     var(--stop4) 80%,
     var(--stop5) 100%
   );
-  animation:
-    turrell-s1 28s cubic-bezier(0.83, 0, 0.17, 1) -1.4s infinite,
-    turrell-s2 28s cubic-bezier(0.83, 0, 0.17, 1) -1.05s infinite,
-    turrell-s3 28s cubic-bezier(0.83, 0, 0.17, 1) -0.7s infinite,
-    turrell-s4 28s cubic-bezier(0.83, 0, 0.17, 1) -0.35s infinite,
-    turrell-s5 28s cubic-bezier(0.83, 0, 0.17, 1) 0s infinite;
-}
-@keyframes turrell-s1 {
-  0%, 100% { --stop1: #d0e2d8; } /* teal */
-  12.5% { --stop1: #c8dce8; } /* blue */
-  25% { --stop1: #dcc8e8; } /* purple */
-  37.5% { --stop1: #f0c8d8; } /* pink */
-  50% { --stop1: #e8c0c0; } /* red */
-  62.5% { --stop1: #f0c8a0; } /* orange */
-  75% { --stop1: #f5e8b8; } /* yellow */
-  87.5% { --stop1: #d8e8c8; } /* green */
-}
-@keyframes turrell-s2 {
-  0%, 100% { --stop2: #b2cfc0; } /* teal */
-  12.5% { --stop2: #a3c4db; } /* blue */
-  25% { --stop2: #c4a3db; } /* purple */
-  37.5% { --stop2: #e8a3c0; } /* pink */
-  50% { --stop2: #dd9494; } /* red */
-  62.5% { --stop2: #e8b183; } /* orange */
-  75% { --stop2: #f0dc8f; } /* yellow */
-  87.5% { --stop2: #c2dba5; } /* green */
-}
-@keyframes turrell-s3 {
-  0%, 100% { --stop3: #8eb8a3; } /* teal */
-  12.5% { --stop3: #7aa8cc; } /* blue */
-  25% { --stop3: #a87acc; } /* purple */
-  37.5% { --stop3: #dd7aa3; } /* pink */
-  50% { --stop3: #cc6060; } /* red */
-  62.5% { --stop3: #dd9760; } /* orange */
-  75% { --stop3: #e8cc5e; } /* yellow */
-  87.5% { --stop3: #a3c97a; } /* green */
-}
-@keyframes turrell-s4 {
-  0%, 100% { --stop4: #699d82; } /* teal */
-  12.5% { --stop4: #5088b3; } /* blue */
-  25% { --stop4: #8850b3; } /* purple */
-  37.5% { --stop4: #cc5082; } /* pink */
-  50% { --stop4: #b83838; } /* red */
-  62.5% { --stop4: #cc7d42; } /* orange */
-  75% { --stop4: #dcb832; } /* yellow */
-  87.5% { --stop4: #82b350; } /* green */
-}
-@keyframes turrell-s5 {
-  0%, 100% { --stop5: #4f8066; } /* teal */
-  12.5% { --stop5: #386894; } /* blue */
-  25% { --stop5: #683894; } /* purple */
-  37.5% { --stop5: #b8386a; } /* pink */
-  50% { --stop5: #992020; } /* red */
-  62.5% { --stop5: #b8672e; } /* orange */
-  75% { --stop5: #c9a01f; } /* yellow */
-  87.5% { --stop5: #669938; } /* green */
+  transition:
+    --stop1 3.5s ease-in-out,
+    --stop2 3.5s ease-in-out,
+    --stop3 3.5s ease-in-out,
+    --stop4 3.5s ease-in-out,
+    --stop5 3.5s ease-in-out;
 }
 @media (prefers-reduced-motion: reduce) {
   .turrell-field {
-    animation: none;
+    transition: none;
   }
 }
 /* Add this to app/globals.css — pulsing ring on the "join the list" button */
