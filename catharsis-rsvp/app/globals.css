@@ -61,9 +61,9 @@ a {
 }
 hr { border: none; border-top: 1px solid #c8bdb2; }
 /* Animated color field for the gate page (ripple).
-   The field starts on blue. Every 3.5s app/page.tsx moves to the next color in
-   TURRELL_SEQUENCE (each main color deepens and comes back, then an in-between
-   color bridges to the next hue) and hands it to each ring of
+   The field starts on blue. Every 3.5s app/page.tsx moves to the next color
+   (blue > teal > green > lime > yellow > amber > orange > coral > red > rose >
+   pink > orchid > purple > indigo > back to blue) and hands it to each ring of
    the glow, center first, then outward one ring per second, so color ripples
    out from the middle. Each ring eases into its new color over 3.5s. */
 @property --stop1 { syntax: '<color>'; inherits: false; initial-value: #c8dce8; }
