@@ -60,10 +60,12 @@ a {
   text-decoration: none;
 }
 hr { border: none; border-top: 1px solid #c8bdb2; }
-/* Animated color field for the gate page (ripple version).
-   Each ring of the glow cycles through the same 8 colors over 28s, but the
-   center runs ~4s ahead of the edges, so color ripples outward instead of
-   the whole field changing at once. */
+/* Animated color field for the gate page (pulse version).
+   Each ring of the glow cycles through the same 8 colors over 28s. Instead of
+   drifting at a constant pace, each color change uses a steep ease-in-out
+   curve: the field rests on a color, then surges quickly into the next one
+   and settles again — a pulse every 3.5s. The center leads each ring by
+   0.35s, so every surge radiates outward from the middle like a heartbeat. */
 @property --stop1 { syntax: '<color>'; inherits: false; initial-value: #d0e2d8; }
 @property --stop2 { syntax: '<color>'; inherits: false; initial-value: #b2cfc0; }
 @property --stop3 { syntax: '<color>'; inherits: false; initial-value: #8eb8a3; }
@@ -79,11 +81,11 @@ hr { border: none; border-top: 1px solid #c8bdb2; }
     var(--stop5) 100%
   );
   animation:
-    turrell-s1 28s ease-in-out -4s infinite,
-    turrell-s2 28s ease-in-out -3s infinite,
-    turrell-s3 28s ease-in-out -2s infinite,
-    turrell-s4 28s ease-in-out -1s infinite,
-    turrell-s5 28s ease-in-out 0s infinite;
+    turrell-s1 28s cubic-bezier(0.83, 0, 0.17, 1) -1.4s infinite,
+    turrell-s2 28s cubic-bezier(0.83, 0, 0.17, 1) -1.05s infinite,
+    turrell-s3 28s cubic-bezier(0.83, 0, 0.17, 1) -0.7s infinite,
+    turrell-s4 28s cubic-bezier(0.83, 0, 0.17, 1) -0.35s infinite,
+    turrell-s5 28s cubic-bezier(0.83, 0, 0.17, 1) 0s infinite;
 }
 @keyframes turrell-s1 {
   0%, 100% { --stop1: #d0e2d8; } /* teal */
